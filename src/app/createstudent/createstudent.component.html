@@ -1,0 +1,194 @@
+<mat-dialog-content class="mat-typography">
+
+  <mat-card class="form-container">
+    <mat-card-header>
+      <mat-card-title *ngIf="!sid">Create Student Information Form</mat-card-title>
+      <mat-card-title *ngIf="sid">Update Student Information Form</mat-card-title>
+    </mat-card-header>
+    <br>
+    <mat-card-content>
+      <form [formGroup]="studentForm">
+
+        <!-- Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Name</mat-label>
+          <input matInput type="text" name="name" placeholder="Enter your name" required formControlName="name">         
+        </mat-form-field>
+        <div *ngIf="studentForm.get('name')?.invalid && studentForm.get('name')?.touched  ">
+          <p *ngIf="studentForm.get('name')?.errors?.['required'] ">Please enter your name</p>
+        </div>
+  
+        <!-- Gender -->
+        <div class="form-group">
+          <label>Gender</label>
+          <mat-radio-group aria-label="Select your gender" name="gender" class="gender-group" formControlName="gender">
+            <mat-radio-button value="male"   >Male</mat-radio-button>
+            <mat-radio-button value="female"   >Female</mat-radio-button>
+          </mat-radio-group>
+          <div *ngIf="studentForm.get('gender')?.invalid && studentForm.get('gender')?.touched  ">
+            <p *ngIf="studentForm.get('gender')?.errors?.['required'] ">Please select your gender</p>
+          </div>
+         
+        </div>
+  
+        <!-- Mobile -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mobile</mat-label>
+          <input matInput type="text" name="mobile" placeholder="Enter your mobile number" required formControlName="mobile">
+        </mat-form-field>
+        <div *ngIf="studentForm.get('mobile')?.invalid && studentForm.get('mobile')?.touched  ">
+          <p *ngIf="studentForm.get('mobile')?.errors?.['required'] ">Please enter your mobile number</p>
+          <p *ngIf="studentForm.get('mobile')?.errors?.['min'] ">Please enter 10 digit mobile number</p>
+          <p *ngIf="studentForm.get('mobile')?.errors?.['max'] ">Please enter 10 digit mobile number</p>
+        </div>
+  
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" placeholder="Enter your email" required formControlName="email">
+        </mat-form-field>
+        <div *ngIf="studentForm.get('email')?.invalid && studentForm.get('email')?.touched  ">
+          <p *ngIf="studentForm.get('email')?.errors?.['required'] ">Please enter your email</p>
+        </div>
+  
+        <!-- Batch -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Batch</mat-label>
+          <input matInput type="date" name="batch" required formControlName="batch">
+        </mat-form-field>
+        <div *ngIf="studentForm.get('batch')?.invalid && studentForm.get('batch')?.touched  ">
+          <p *ngIf="studentForm.get('batch')?.errors?.['required'] ">Please enter your batch</p>
+        </div>
+  
+        <!-- Address -->
+        <fieldset class="form-group" formGroupName="address">
+          <legend>Address</legend>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>City</mat-label>
+            <input matInput type="text" name="city" placeholder="Enter your city" formControlName="city">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Mandal</mat-label>
+            <input matInput type="text" name="mandal" placeholder="Enter your mandal" formControlName="mandal">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>District</mat-label>
+            <input matInput type="text" name="district" placeholder="Enter your district" formControlName="district">
+          </mat-form-field>
+          <div *ngIf="studentForm.get('address')?.get('district')?.invalid && studentForm.get('address.district')?.touched  ">
+            <p *ngIf="studentForm.get('address.district')?.errors?.['required'] ">Please enter your District</p>
+          </div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>State</mat-label>
+            <input matInput type="text" name="state" placeholder="Enter your state" formControlName="state">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Pincode</mat-label>
+            <input matInput type="text" name="pincode" placeholder="Enter your pincode" formControlName="pincode">
+          </mat-form-field>
+          <div *ngIf="studentForm.get('pincode')?.invalid && studentForm.get('pincode')?.touched  ">
+            <p *ngIf="studentForm.get('pincode')?.errors?.['required'] ">Please enter your pincode</p>
+            <p *ngIf="studentForm.get('pincode')?.errors?.['min']">Please enter min 6 digit pincode</p>
+            <p *ngIf="studentForm.get('pincode')?.errors?.['max']">Please enter max 6 digit pincode..</p>
+          </div>
+        </fieldset>
+        <br>
+        <!-- Education -->
+        <button mat-raised-button color="accent" (click)="addEducation()">Add education</button><br>
+        <br>
+        <fieldset class="form-group" formArrayName="education">                        
+            <div *ngFor="let education of educationArray.controls | slice:0:3; let i=index " >
+                <!-- <legend *ngIf="i+1">Education {{i+1}}</legend> -->
+                <mat-card>
+                  <mat-card-header>
+                    <mat-card-title *ngIf="i==0">SSC </mat-card-title> 
+                    <mat-card-title *ngIf="i==1">INTERMEDIATE </mat-card-title>  
+                    <mat-card-title *ngIf="i==2">B.TECH </mat-card-title>                   
+                  </mat-card-header>
+                  <mat-card-actions>
+                    <div class="education-fields" formGroupName="{{i}}" >
+                      <mat-form-field appearance="outline">
+                          <mat-label>Qualification</mat-label>
+                          <input matInput type="text" name="qualification" placeholder="SSC, Inter, B.Tech" formControlName="qualification">
+                      </mat-form-field>
+                      <mat-form-field appearance="outline">
+                          <mat-label>Year</mat-label>
+                          <input matInput type="number" name="year" placeholder="2012, 2014" formControlName="year">
+                      </mat-form-field>
+                      <mat-form-field appearance="outline">
+                          <mat-label>Percentage</mat-label>
+                          <input matInput type="number" name="percentage" placeholder="80, 82" step="0.01" formControlName="percentage">
+                      </mat-form-field>
+                      <div *ngIf="educationArray.controls[i].get('percentage')?.invalid && educationArray.controls[i].get('percentage')?.touched">
+                        <p *ngIf="educationArray.controls[i].get('percentage')?.errors?.['required']">Please enter percentage</p>
+                        <p *ngIf="educationArray.controls[i].get('percentage')?.errors?.['min']">Please enter min percentage</p>
+                        <p *ngIf="educationArray.controls[i].get('percentage')?.errors?.['max']">Please enter max percentage as 100</p>
+                      </div>
+                      
+                      <button mat-raised-button color="warn" (click)="delete(i)">DELETE</button>
+                  </div>
+                  </mat-card-actions>
+                  
+                </mat-card>
+                <br>
+
+            </div>
+          </fieldset>
+
+
+          <br>
+        <!-- Company -->
+        <fieldset class="form-group" formGroupName="company">
+          <legend>Company</legend>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Company Name</mat-label>
+            <input matInput type="text" name="companyName" placeholder="Enter company name" formControlName="name">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Location</mat-label>
+            <input matInput type="text" name="companyLocation" placeholder="Enter company location" formControlName="location">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Package</mat-label>
+            <input matInput type="text" name="package" placeholder="Enter package" formControlName="package">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Offer Date</mat-label>
+            <input matInput type="date" name="offerDate" formControlName="offerDate">
+          </mat-form-field>
+        </fieldset>
+        <br>
+        <!-- Source -->
+        <mat-form-field appearance="outline" class="full-width" >
+          <mat-label>Source Type</mat-label>
+          <mat-select formControlName="sourceType">
+            <mat-option value="Direct">Direct</mat-option>
+            <mat-option value="Refer">Refer</mat-option>
+          </mat-select>
+        </mat-form-field>
+  
+        <!-- Referral -->
+        <mat-form-field appearance="outline" class="full-width" *ngIf="studentForm.get('sourceType')?.value=='Refer'">
+          <mat-label>Referral Name</mat-label>
+          <input matInput type="text" name="referralName" placeholder="Enter referral name" formControlName="referralName">
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width" *ngIf="studentForm.get('sourceType')?.value=='Direct'">
+          <mat-label>Source from</mat-label>
+          <!-- <input matInput type="text" name="sourceFrom" placeholder="Enter source from" formControlName="sourceFrom"> -->
+          <mat-select formControlName="sourceFrom">
+            <mat-option value="Social media">Social media</mat-option>
+            <mat-option value="Office">Office</mat-option>
+          </mat-select>
+        </mat-form-field>
+  
+        <!-- Submit Button -->
+        <div class="form-group btn-container">
+          <button mat-raised-button color="primary" type="submit" (click)="submit()">{{sid || studentid?'Update':'Submit'}}</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+</mat-dialog-content>
+
+ 

@@ -1,0 +1,39 @@
+
+
+.sidenav-container {
+    
+    height: 100vh;
+    
+  }
+  
+  .sidenav {
+    width: 250px;
+  }
+  
+  .content {
+    padding: 16px;
+  }
+  
+  mat-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .left-section,
+  .right-section {
+    display: flex;
+    align-items: center;
+  }
+  
+  .right-section > * {
+    margin-left: 10px; /* Space between right-side elements */
+  }
+  
